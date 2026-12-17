@@ -1,4 +1,4 @@
-# mmk-format
+# @winlinaung/mmk-format
 
 Format Myanmar Kyat (MMK) money and Yangon-timezone dates. Zero dependencies, TypeScript, under 2 kB.
 
@@ -14,13 +14,13 @@ Myanmar apps all end up rewriting the same rules by hand:
 ## Install
 
 ```sh
-npm install mmk-format
+npm install @winlinaung/mmk-format
 ```
 
 ## Usage
 
 ```js
-import { formatMmk, formatYangonDateTime, toMyanmarDigits, toLatinDigits } from 'mmk-format';
+import { formatMmk, formatYangonDateTime, toMyanmarDigits, toLatinDigits } from '@winlinaung/mmk-format';
 
 formatMmk(12000);             // "Ks 12,000"
 formatMmk('1500000');         // "Ks 1,500,000"  (BIGINT-as-string)

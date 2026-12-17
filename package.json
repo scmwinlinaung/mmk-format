@@ -1,5 +1,5 @@
 {
-  "name": "mmk-format",
+  "name": "@winlinaung/mmk-format",
   "version": "1.0.0",
   "description": "Format Myanmar Kyat (MMK) amounts and Yangon-timezone dates. Handles BIGINT-as-string, whole kyats, Latin digits.",
   "type": "module",
@@ -41,5 +41,8 @@
   "repository": {
     "type": "git",
     "url": "git+https://github.com/scmwinlinaung/mmk-format.git"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
