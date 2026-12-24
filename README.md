@@ -77,4 +77,6 @@ taungToMeters(7);             // 3.2004  (1 ta = 1.75 lan = 7 taung)
 - Symbol: plain `Ks ` prefix, never a Unicode currency glyph, so any font renders it.
 - `formatMmk` never emits Myanmar-script digits; use `toMyanmarDigits` deliberately for non-price text.
 
+Also available for Dart/Flutter: [`mmk_format`](https://pub.dev/packages/mmk_format) (same API, source in `dart/mmk_format/`).
+
 MIT

@@ -1,0 +1,75 @@
+# mmk_format
+
+Format Myanmar Kyat (MMK) money, Yangon-timezone dates, and Myanmar-script digits — plus Myanmar traditional unit ↔ metric conversions. Zero dependencies, pure Dart.
+
+Dart/Flutter port of the npm package [`@winlinaung/mmk-format`](https://www.npmjs.com/package/@winlinaung/mmk-format). Myanmar apps all end up rewriting the same rules by hand:
+
+- APIs return BIGINT kyat columns as strings, because JS numbers lose precision past 2^53.
+- The kyat has no minor unit, so amounts are whole numbers.
+- Prices must render with Latin digits on every device, never Myanmar-script digits.
+- Wall-clock time is UTC+6:30 all year, no daylight saving.
+
+`mmk_format` encodes those rules once, for Flutter dashboards, POS apps, and Dart backends.
+
+## Install
+
+```sh
+dart pub add mmk_format
+```
+
+## Usage
+
+```dart
+import 'package:mmk_format/mmk_format.dart';
+
+formatMmk(12000);            // "Ks 12,000"
+formatMmk('1500000');        // "Ks 1,500,000"  (BIGINT-as-string)
+formatMmk(null);             // "Ks 0"
+formatMmk(1500000.9);        // "Ks 1,500,000"  (decimals truncated)
+
+formatYangonDateTime(DateTime.utc(2026, 12, 17, 8)); // "17/12/2026, 14:30"
+formatYangonDateTime(null);                          // "-"
+
+toMyanmarDigits('Item 12');  // "Item ၁၂"
+toLatinDigits('Item ၁၂');    // "Item 12"
+
+kgToViss(1.63293);           // 1.0
+kgToMyanmarWeight(3.3);      // MyanmarWeight(2, 2, 1)
+formatMyanmarWeight(3.3);    // "2 viss 2 kyat 1 pe"
+
+pyiToLiters(1);              // 2.55718
+litersToTin(40.9148);        // 1.0  (rice basket, 16 pyi)
+
+taungToMeters(7);            // 3.2004  (1 ta = 1.75 lan = 7 taung)
+```
+
+## API
+
+| Function | Input | Output |
+| --- | --- | --- |
+| `formatMmk` | int \| double \| String \| null | `"Ks 12,000"` |
+| `formatYangonDateTime` | DateTime? | `"17/12/2026, 14:30"`, `"-"` if null |
+| `toMyanmarDigits` | Object | digits replaced 0-9 → ၀-၉ |
+| `toLatinDigits` | String | digits replaced ၀-၉ → 0-9 |
+
+### Myanmar units ↔ metric
+
+| Function | Conversion |
+| --- | --- |
+| `kgToViss` / `vissToKg` | kg ↔ viss (ပိသာ, 1.63293 kg) |
+| `kgToMyanmarWeight` | kg → `MyanmarWeight(viss, kyat, pe)` (1 viss = 100 kyat = 1600 pe, floored) |
+| `formatMyanmarWeight` | kg → `"2 viss 2 kyat 1 pe"` as a market scale reads; `"0 pe"` when null |
+| `litersToPyi` / `pyiToLiters` | L ↔ pyi (ပြည်, 2.55718 L) |
+| `litersToTin` / `tinToLiters` | L ↔ tin (တင်း rice basket, 40.9148 L) |
+| `metersToTaung` / `taungToMeters` | m ↔ taung (တောင် cubit, 0.4572 m) |
+| `metersToLan` / `lanToMeters` | m ↔ lan (လံ, 1.8288 m) |
+| `metersToTa` / `taToMeters` | m ↔ ta (တာ, 3.2004 m) |
+
+## Conventions
+
+- Whole kyats: decimals are truncated.
+- Symbol: plain `Ks ` prefix, never a Unicode currency glyph, so any font renders it.
+- `formatMmk` never emits Myanmar-script digits; use `toMyanmarDigits` deliberately for non-price text.
+- Yangon time is computed as a fixed UTC+6:30 offset — no timezone database dependency.
+
+MIT
