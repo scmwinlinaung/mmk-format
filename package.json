@@ -1,7 +1,7 @@
 {
   "name": "@winlinaung/mmk-format",
-  "version": "1.0.0",
-  "description": "Format Myanmar Kyat (MMK) amounts and Yangon-timezone dates. Handles BIGINT-as-string, whole kyats, Latin digits.",
+  "version": "1.1.0",
+  "description": "Format Myanmar Kyat (MMK) amounts, Yangon-timezone dates, and Myanmar traditional unit <-> metric conversions.",
   "type": "module",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -28,7 +28,11 @@
     "currency",
     "formatter",
     "yangon",
-    "burmese"
+    "burmese",
+    "units",
+    "conversion",
+    "viss",
+    "pyi"
   ],
   "license": "MIT",
   "devDependencies": {
