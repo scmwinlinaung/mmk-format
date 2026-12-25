@@ -1,6 +1,6 @@
 # @winlinaung/mmk-format
 
-Format Myanmar Kyat (MMK) money, Yangon-timezone dates, and convert Myanmar traditional units to metric. Zero dependencies, TypeScript.
+Format Myanmar Kyat (MMK) money, Yangon-timezone dates, convert Myanmar traditional units to metric, and look up Myanmar Post postal codes. Zero dependencies, TypeScript.
 
 Myanmar apps all end up rewriting the same rules by hand:
 
@@ -8,6 +8,7 @@ Myanmar apps all end up rewriting the same rules by hand:
 - The kyat has no minor unit, so amounts are whole numbers.
 - Prices must render with Latin digits on every device, never Myanmar-script digits.
 - Wall-clock time is UTC+6:30 all year, no daylight saving.
+- Myanmar Post uses 7-digit postal codes (region + town/township + quarter/village tract), and every address form needs the region/township/ward names in both English and Burmese.
 
 `mmk-format` encodes those rules once, for dashboards, POS apps, and Node backends.
 
@@ -47,6 +48,21 @@ pyiToLiters(1);               // 2.55718
 litersToTin(40.9148);         // 1  (rice basket, 16 pyi)
 
 taungToMeters(7);             // 3.2004  (1 ta = 1.75 lan = 7 taung)
+
+// Postal codes — separate import, keeps the core package tiny:
+import { lookupPostalCode, searchPostalCodes, findPostalCodesByTownship } from '@winlinaung/mmk-format/postal';
+
+lookupPostalCode('1101001');
+// {
+//   postalCode: '1101001',
+//   region: { en: 'Yangon Region', mm: 'ရန်ကုန်တိုင်းဒေသကြီး' },
+//   townTownship: { en: 'Insein Township', mm: 'အင်းစိန် မြို့နယ်' },
+//   quarterVillageTract: { en: 'Kan Nar (West) Quarter', mm: 'ကမ်းနား (အနောက်) ရပ်ကွက်' },
+// }
+lookupPostalCode('၁၁၀၁၀၀၁');          // same result (Myanmar-script digits accepted)
+lookupPostalCode('0000000');          // null
+searchPostalCodes('insein township'); // every ward under the township
+findPostalCodesByTownship('Insein');  // same, scoped to the township level
 ```
 
 ## API
@@ -70,6 +86,18 @@ taungToMeters(7);             // 3.2004  (1 ta = 1.75 lan = 7 taung)
 | `metersToTaung` / `taungToMeters` | m ↔ taung (တောင် cubit, 0.4572 m) |
 | `metersToLan` / `lanToMeters` | m ↔ lan (လံ, 1.8288 m) |
 | `metersToTa` / `taToMeters` | m ↔ ta (တာ, 3.2004 m) |
+
+### Postal codes — `@winlinaung/mmk-format/postal`
+
+All 17,298 official Myanmar Post codes (region → town/township → quarter/village tract, English + Burmese) from [MyanmarPost/MyanmarPostalCode](https://github.com/MyanmarPost/MyanmarPostalCode). Lives behind a subpath import so the core package stays tiny; the data loads lazily and only when you import this module.
+
+| Function | Input | Output |
+| --- | --- | --- |
+| `lookupPostalCode` | string \| number \| null \| undefined | `PostalLocation` or `null`; accepts Myanmar-script digits |
+| `searchPostalCodes` | string | all locations whose region/township/ward name contains the query (case-insensitive EN, substring MM) |
+| `findPostalCodesByTownship` | string | same, restricted to the town/township level |
+
+A `PostalLocation` is `{ postalCode, region, townTownship, quarterVillageTract }`, each name an `{ en, mm }` pair.
 
 ## Conventions
 

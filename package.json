@@ -1,7 +1,7 @@
 {
   "name": "@winlinaung/mmk-format",
-  "version": "1.1.0",
-  "description": "Format Myanmar Kyat (MMK) amounts, Yangon-timezone dates, and Myanmar traditional unit <-> metric conversions.",
+  "version": "1.2.0",
+  "description": "Format Myanmar Kyat (MMK) amounts, Yangon-timezone dates, Myanmar unit <-> metric conversions, and postal-code lookup.",
   "type": "module",
   "main": "./dist/src/index.js",
   "types": "./dist/src/index.d.ts",
@@ -9,6 +9,10 @@
     ".": {
       "types": "./dist/src/index.d.ts",
       "import": "./dist/src/index.js"
+    },
+    "./postal": {
+      "types": "./dist/src/postal.d.ts",
+      "import": "./dist/src/postal.js"
     }
   },
   "files": [

@@ -3,7 +3,7 @@ description: >-
   Format Myanmar Kyat (MMK) money, Yangon-timezone dates, Myanmar-script
   digits, and convert Myanmar traditional units (viss, pyi, ta) to metric.
   Zero dependencies.
-version: 1.1.0
+version: 1.2.0
 repository: https://github.com/scmwinlinaung/mmk-format
 topics:
   - myanmar
